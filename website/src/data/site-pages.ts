@@ -1,9 +1,9 @@
 /** Version and freshness markers for static site pages (not blog posts). */
 export const sitePageMeta = {
   about: {
-    version: "1.4",
+    version: "1.5",
     published: new Date("2026-06-08"),
-    lastUpdated: new Date("2026-06-23"),
+    lastUpdated: new Date("2026-12-02"),
   },
   blog: {
     version: "1.5",
