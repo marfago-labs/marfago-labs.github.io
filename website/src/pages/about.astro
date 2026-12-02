@@ -1,151 +1,213 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageMetaRow from "../components/PageMetaRow.astro";
-import WalkLoopSign from "../components/WalkLoopSign.astro";
 import { sitePageMeta } from "../data/site-pages";
-import { pageReadingLabel } from "../lib/readingTime";
 
 const meta = sitePageMeta.about;
+const updated = meta.lastUpdated.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
-const aboutReadingSource = [
-  "Principal AI engineer in Dublin. 25+ years shipping at scale; now the bottleneck is not code, it is proof. I run marfago-labs because I hit a wall building a personal recommender.",
-  "Walk explores and researches. Loop drafts and verifies. Sign publishes evidence.",
-  "Specs drive. Tests validate. Agents propose. I sign.",
-  "Building an Evaluation Lab by Accident. NER evaluation pipeline. Specs Drive Tests Validate.",
-].join(" ");
-const aboutMetaLabel = pageReadingLabel("About", aboutReadingSource);
+const intro = [
+  "I'm Marco, a principal AI engineer in Dublin. I've been building software for more than 25 years, in Italy, Canada and Ireland.",
+  "The domains change. What I enjoy stays the same: taking an idea from a first prototype to something that works every day, for real users, and being able to show that it does.",
+];
+
+const work = [
+  "I started with C, C++ and then Java, on software for monitoring and troubleshooting telecom networks, and later on business applications for banks and CRM.",
+  "Over time I took on architecture and led small teams. At Planetek I worked on ground systems for Earth observation satellites, and in my last role in Italy I was tech lead for the online map shop of the national mapping agency, the <a href='https://www.planetek.it/en/projects/the_e_commerce_geoportal_of_the_istituto_geografico_militare'>Istituto Geografico Militare</a>. I also worked on an archive for space science, and built targeted web crawlers for Cogia, a web-monitoring company in Frankfurt.",
+  "I spent eight years at Amazon in Canada, always close to machine learning. I started with A/B tests and a few models, then moved to the platforms underneath them, and became the lead engineer for Prime's ML engineering platform.",
+  "Along the way I worked on recommendation serving, high-volume logging, and my first services built on large language models. I also mentored engineers, ran design reviews, and was the most senior engineer on a panel of best-practices bar raisers.",
+  "Most recently, at KKR, I worked on AI used across the firm, and led governance and security for its internal AI platform.",
+  "I was also a technical reviewer and contributor for <a href='https://www.amazon.com/Agentic-Design-Patterns-Hands-Intelligent/dp/3032014018'><em>Agentic Design Patterns</em></a> (Springer). These days I build agentic systems in the open, under <a href='https://github.com/marfago-labs'>marfago-labs</a>.",
+];
+
+const cases = [
+  {
+    where: "Amazon · ML platforms",
+    title: "Shipping machine learning faster",
+    did: "As lead engineer, I designed Prime's declarative ML platform on AWS and scaled it across teams. A team describes its use case, and the platform wires up the infrastructure. The job-management platform underneath had no CDK support, so we built a CDK layer around its API and made the case for supporting CDK natively.",
+    changed: "Onboarding a new ML use case went from about a month to under a week. The job-management team saw the value, adopted CDK, and built its own layer.",
+  },
+  {
+    where: "Amazon · Data at scale",
+    title: "A shared log pipeline",
+    did: "Prime's teams each handled their own logs. I built one aggregation service for all of them, on Kinesis, Firehose and Elasticsearch.",
+    changed: "More than ten teams adopted it, including a service critical to Prime Day, at about 1.5 billion log messages a day. A team outside Prime adopted it too, and I helped them set it up.",
+  },
+  {
+    where: "Amazon · Generative AI",
+    title: "Test plans from a language model",
+    did: "I built a GenAI service that turns a feature's description into a draft QA test plan and test cases.",
+    changed: "QA managers estimated it saved them more than a third of their time, and teams across Prime picked it up.",
+  },
+  {
+    where: "Amazon · Pilot",
+    title: "Recommendations from a graph",
+    did: "For a personalization pilot built on a graph database and vector search, adapted from GraphRAG, I designed and shipped the search component.",
+    changed: "The pilot ran with real customers over a catalogue of tens of millions of items.",
+  },
+  {
+    where: "KKR · AI evaluation",
+    title: "Knowing whether the AI is right",
+    did: "I set up the firm's first automated evaluation for its chatbots and search, and made OpenTelemetry and Grafana the standard way to watch its AI assistant platform in production.",
+    changed: "We started catching agent regressions before release instead of after, and chose vendors on measured results.",
+  },
+  {
+    where: "KKR · Pilot",
+    title: "Compliance rules as the source of truth",
+    did: "A team wanted an LLM to be the source of truth for its compliance rules. I proposed Decision Model and Notation (DMN) instead, and built a prototype that uses AI to translate the rules into DMN.",
+    changed: "The team funded an end-to-end pilot toward production.",
+  },
+  {
+    where: "Personal project",
+    title: "Crawling the web",
+    did: "I wrote a distributed web crawler in Java on Elasticsearch. It ran on a four-server cluster and respected robots.txt.",
+    changed: "It collected over a billion links and indexed hundreds of millions of pages.",
+  },
+  {
+    where: "Open source",
+    title: "A research assistant you can audit",
+    did: "paper-research is a Claude Code plugin I wrote to help me read papers. It grew out of <a href='https://github.com/marfago/ArXplorer'>ArXplorer</a>, an earlier agent-based arXiv search tool. It treats paper text as untrusted, so a paper can't steer the AI, and it records the source of every claim it stores. Every line is tested, and mutation testing finds no gaps.",
+    link: "https://github.com/marfago-labs/paper-research",
+  },
+];
+
+const tags = [
+  "Distributed systems",
+  "ML platforms",
+  "Recommender systems",
+  "LLM evaluation",
+  "Observability",
+  "Agentic systems",
+  "Python",
+  "Java",
+  "AWS",
+];
 ---
 
 <BaseLayout
   title="About"
-  description="Marco Fago — principal AI engineer in Dublin. How I work with agents, specs, tests, and public evidence at marfago-labs."
+  description="Marco Fago, principal AI engineer in Dublin: ML platforms, AI evaluation, and agentic systems."
 >
-  <div class="prose">
-    <PageMetaRow
-      label={aboutMetaLabel}
-      version={meta.version}
-      published={meta.published}
-      lastUpdated={meta.lastUpdated}
-    />
-    <h1>About</h1>
-    <p class="lead">
-      Principal AI engineer in Dublin — 25+ years shipping at scale; now the
-      bottleneck is not code, it is proof. I run
-      <strong>marfago-labs</strong> because I hit a wall building a personal
-      recommender: the demos looked fine, and I had no evidence the AI parts
-      were true.
-    </p>
-    <p>
-      The lab is the answer — gold data, benchmarks, CI-published reports, and
-      write-ups where I show the bad numbers too. The blog series
-      <a href="/blog/series-index/">Building an Evaluation Lab by Accident</a>
-      is the narrative; the repos and dashboards linked from
-      <a href="/projects/">Projects</a> are the evidence.
-    </p>
+  <div class="page-content about">
+    <p class="updated muted">Updated {updated}</p>
 
-    <div class="about-loop">
-      <WalkLoopSign />
-      <div>
-        <h2>How I work</h2>
-        <p>
-          I explore with agents first, then constrain what ships. Written specs
-          and user stories set intent; unit, integration, and E2E tests prove
-          it; public artifacts let someone else disagree with me.
-        </p>
-        <p>
-          Posts and diagrams are drafted with <a href="https://cursor.com">Cursor</a>,
-          then edited and fact-checked against the repos and benchmarks cited.
-          Same loop as the code: <strong>agents propose, I sign.</strong>
-        </p>
-        <ul class="about-links">
-          <li>
-            <a href="/blog/agents-draft-i-sign/">Agents Draft. I Sign.</a>
-            — the walk, loop, and sign
-          </li>
-          <li>
-            <a href="/blog/specs-drive-tests-validate/">Specs Drive. Tests Validate.</a>
-            — SDD and the test pyramid
-          </li>
-          <li>
-            <a href="/blog/aq-better-ai-engineer/">Agent quality engineering (AQ)</a>
-            — grading agent behavior, not chat prose
-          </li>
-        </ul>
-      </div>
+    <h1>About</h1>
+    <p class="lead">{intro[0]}</p>
+    <p>{intro[1]}</p>
+
+    <h2>What I've worked on</h2>
+    {work.map((paragraph) => <p set:html={paragraph} />)}
+    <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
+
+    <h2>Some things I've built</h2>
+    <div class="cases">
+      {
+        cases.map((c) => (
+          <article class="case">
+            <p class="where">{c.where}</p>
+            <h3>{c.link ? <a href={c.link}>{c.title}</a> : c.title}</h3>
+            <p set:html={c.did} />
+            {c.changed && (
+              <>
+                <p class="changed-label">Result</p>
+                <p class="changed">{c.changed}</p>
+              </>
+            )}
+          </article>
+        ))
+      }
     </div>
 
-    <h2>What I refuse to optimize for</h2>
-    <ul>
-      <li>
-        <strong>Theatre over truth</strong> — if the metric looks good and the
-        row-level checks disagree, I publish both.
-      </li>
-      <li>
-        <strong>Heroics over systems</strong> — platforms, validators, and CI
-        outlive a launch week.
-      </li>
-      <li>
-        <strong>Speed over judgment</strong> — code is cheap now; signing off
-        is not.
-      </li>
-    </ul>
-
-    <h2>Start here</h2>
-    <ul>
-      <li><a href="/">Home</a> — the story in four acts</li>
-      <li><a href="/blog/series-index/">Series index</a> — full evaluation-lab arc</li>
-      <li><a href="/projects/ner/">NER pipeline</a> — gold → dataset → benchmark</li>
-    </ul>
-
-    <h2>Elsewhere</h2>
-    <ul>
-      <li><a href="https://www.linkedin.com/in/marco-fago/">LinkedIn</a> — where I think in public</li>
-      <li><a href="https://github.com/marfago">@marfago</a> — experiments and open contributions</li>
-      <li><a href="https://github.com/marfago-labs">marfago-labs</a> — the lab on GitHub</li>
-    </ul>
+    <h2>How I work</h2>
     <p>
-      Technical reviewer of
-      <a href="https://www.amazon.com/Agentic-Design-Patterns-Hands-Intelligent/dp/3032014018"><em>Agentic Design Patterns</em></a>
-      (Antonio Gulli).
+      I use AI every day, and not only for code. It writes and reviews code with me, keeps my
+      plans and notes in order, and takes care of the small admin work a secretary would. In my
+      own projects it works like a teammate at every step: specs, code, tests, reviews, and
+      releases. It proposes, and I decide what ships, with tests to tell me whether it's right.
+    </p>
+    <p>
+      <a href="https://github.com/marfago-labs/paper-research">paper-research</a> is a good
+      example. I built it with Claude Code, and every change goes through unit tests, behaviour
+      scenarios, mutation testing, and a review before it's merged.
     </p>
 
-    <h2>Site analytics</h2>
+    <h2>What I write about</h2>
     <p>
-      This site uses
-      <a href="https://support.google.com/analytics/answer/10089681">Google Analytics 4</a>
-      for aggregate page views and engagement on
-      <a href="https://marfago-labs.github.io/">marfago-labs.github.io</a>.
-      No account is required to read the blog. See
-      <a href="https://policies.google.com/privacy">Google&apos;s privacy policy</a>
-      for how Google processes that data.
+      Mostly the question that follows me from job to job: when a system gives an answer,
+      especially an AI system, how do I know it's right? The
+      <a href="/blog/">blog</a> has the long answers, including the ones that didn't work out,
+      and <a href="/projects/">Projects</a> has the code behind them.
+    </p>
+
+    <h2>Elsewhere</h2>
+    <p>
+      I'm on <a href="https://www.linkedin.com/in/marco-fago/">LinkedIn</a>, and my code is on
+      GitHub under <a href="https://github.com/marfago">marfago</a> and
+      <a href="https://github.com/marfago-labs">marfago-labs</a>.
     </p>
   </div>
 </BaseLayout>
 
 <style>
-  .about-loop {
+  .cases {
     display: grid;
-    gap: 1.25rem;
-    align-items: start;
-    margin: 2rem 0;
+    gap: 1rem;
+    margin-top: 1rem;
   }
   @media (min-width: 640px) {
-    .about-loop {
-      grid-template-columns: auto 1fr;
-      gap: 2rem;
+    .cases {
+      grid-template-columns: 1fr 1fr;
     }
   }
-  .about-loop .walk-loop-sign {
+  .case {
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+  .case h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+  }
+  .where {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0 0 0.4rem;
+  }
+  .changed-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin: 1rem 0 0.2rem;
+  }
+  .changed {
     margin: 0;
   }
-  .about-loop h2 {
-    margin-top: 0;
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
-  .about-links {
-    margin: 1rem 0 0;
-    padding-left: 1.35rem;
+  .tags li {
+    margin: 0;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
   }
-  .about-links li {
-    margin-bottom: 0.5rem;
+  .about h2 {
+    margin-top: 2.5rem;
+  }
+  .updated {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
   }
 </style>
