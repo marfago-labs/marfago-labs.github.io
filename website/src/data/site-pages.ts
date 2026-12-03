@@ -6,14 +6,14 @@ export const sitePageMeta = {
     lastUpdated: new Date("2026-12-02"),
   },
   blog: {
-    version: "1.5",
+    version: "1.6",
     published: new Date("2026-06-08"),
-    lastUpdated: new Date("2026-06-23"),
+    lastUpdated: new Date("2026-12-03"),
   },
   projects: {
-    version: "1.2",
+    version: "1.3",
     published: new Date("2026-06-08"),
-    lastUpdated: new Date("2026-06-23"),
+    lastUpdated: new Date("2026-08-23"),
   },
   ner: {
     version: "1.2",

@@ -3,7 +3,7 @@ title: "Specs Drive. Tests Validate."
 slug: specs-drive-tests-validate
 order: 9002
 date: 2026-06-19
-lastUpdated: 2026-06-22
+lastUpdated: 2026-08-23
 version: "1.10"
 description: How I build agent-written software I can trust — user stories and SDD as the driver, unit/integration/E2E as the validator, lifecycle matrices for multi-role journeys, AQ for agents.
 cover: /blog/covers/specs-drive-tests-validate.png
