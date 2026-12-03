@@ -3,8 +3,8 @@ title: "Mockups Are Specs, Not Screenshots"
 slug: mockups-are-specs-not-screenshots
 series: marfago-labs-origin
 order: 8
-date: 2026-06-22
-lastUpdated: 2026-06-22
+date: 2026-08-23
+lastUpdated: 2026-08-23
 version: "1.0"
 description: How static HTML mockups became testable SDD for ArticleRecommender's feed-first home — and why screenshots without acceptance criteria do not survive agents.
 cover: /blog/covers/mockups-are-specs-not-screenshots.png
