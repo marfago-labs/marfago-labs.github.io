@@ -44,6 +44,50 @@ const blogMetaLabel = pageReadingLabel("Blog", blogReadingSource);
     </p>
     </div>
 
+    {
+      standalonePosts.length > 0 && (
+        <section class="blog-section">
+          <h2 class="section-title">Standalone</h2>
+          <ul class="post-list">
+            {standalonePosts.map((post) => (
+              <li>
+                <article class="post-item">
+                  {post.data.cover && (
+                    <a class="post-thumb" href={`/blog/${postSlug(post.id)}/`}>
+                      <img
+                        src={post.data.cover}
+                        alt={post.data.coverAlt ?? post.data.title}
+                        width="320"
+                        height="180"
+                        loading="lazy"
+                      />
+                    </a>
+                  )}
+                  <div class="post-body">
+                    <p class="muted meta">
+                      {getActLabel(post.data.order, post.data.series)} ·{" "}
+                      {formatReadingTime(readingMinutes(post.body ?? ""))} ·{" "}
+                      {formatPageStamp({
+                        version: post.data.version,
+                        published: post.data.date,
+                        lastUpdated: post.data.lastUpdated,
+                      })}
+                    </p>
+                    <h2>
+                      <a href={`/blog/${postSlug(post.id)}/`}>
+                        {post.data.title}
+                      </a>
+                    </h2>
+                    <p>{post.data.description}</p>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
     <section class="blog-section">
       <h2 class="section-title">Building an Evaluation Lab by Accident</h2>
       <ul class="post-list">
@@ -88,50 +132,6 @@ const blogMetaLabel = pageReadingLabel("Blog", blogReadingSource);
         }
       </ul>
     </section>
-
-    {
-      standalonePosts.length > 0 && (
-        <section class="blog-section">
-          <h2 class="section-title">Standalone</h2>
-          <ul class="post-list">
-            {standalonePosts.map((post) => (
-              <li>
-                <article class="post-item">
-                  {post.data.cover && (
-                    <a class="post-thumb" href={`/blog/${postSlug(post.id)}/`}>
-                      <img
-                        src={post.data.cover}
-                        alt={post.data.coverAlt ?? post.data.title}
-                        width="320"
-                        height="180"
-                        loading="lazy"
-                      />
-                    </a>
-                  )}
-                  <div class="post-body">
-                    <p class="muted meta">
-                      {getActLabel(post.data.order, post.data.series)} ·{" "}
-                      {formatReadingTime(readingMinutes(post.body ?? ""))} ·{" "}
-                      {formatPageStamp({
-                        version: post.data.version,
-                        published: post.data.date,
-                        lastUpdated: post.data.lastUpdated,
-                      })}
-                    </p>
-                    <h2>
-                      <a href={`/blog/${postSlug(post.id)}/`}>
-                        {post.data.title}
-                      </a>
-                    </h2>
-                    <p>{post.data.description}</p>
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
   </div>
 </BaseLayout>
 
